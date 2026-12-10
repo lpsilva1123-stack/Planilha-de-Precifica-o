@@ -231,6 +231,20 @@
       /* =====================================================================
          TOP BAR — 3-ZONE CONTRACT
          ===================================================================== */
+      .aviso-computador {
+        background: var(--yellow-cell);
+        border-bottom: 1px solid var(--yellow-border);
+        color: var(--yellow-ink);
+        font-family: var(--font-body);
+        font-size: 14px;
+        line-height: 1.4;
+        text-align: center;
+        padding: 9px 16px;
+      }
+      .aviso-computador svg { vertical-align: -3px; margin-right: 6px; }
+      .aviso-computador strong { font-weight: 700; }
+      @media (max-width: 600px) { .aviso-computador { font-size: 13px; padding: 8px 12px; } }
+
       .site-header {
         position: sticky;
         top: 0;
@@ -2452,6 +2466,10 @@
     <!-- End Meta Pixel -->
   </head>
   <body>
+    <div class="aviso-computador" role="note">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      Pode comprar pelo celular. <strong>Para usar a planilha, abra no computador</strong> — no celular ela não fica tão boa.
+    </div>
     <!-- ===================================================================
          HEADER — 3-ZONE TOP BAR CONTRACT
          =================================================================== -->
