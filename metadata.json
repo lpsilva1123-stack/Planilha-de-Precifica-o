@@ -1,0 +1,6 @@
+{
+  "name": "Planilha de Precificação",
+  "description": "Descubra quanto custa produzir cada produto, quanto cobrar e quanto realmente sobra para você com a Planilha de Precificação para pequenos empreendedores e produção artesanal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
