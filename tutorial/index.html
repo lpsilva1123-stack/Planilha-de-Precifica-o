@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Tutorial — Como usar a Planilha de Precificação</title>
+<meta name="theme-color" content="#1E1B4B" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #1E1B4B; --navy-muted: #312E6B; --indigo: #4F46E5; --indigo-light: #EEF2FF; --indigo-border: #C7D2FE;
+    --yellow-cell: #FFF7D6; --yellow-border: #E8D27C; --yellow-ink: #78550A; --accent: #FACC15;
+    --bg: #F8F9FC; --surface: #FFFFFF; --gray-cell: #F1F5F9; --border: #E2E8F0; --border-strong: #CBD5E1;
+    --text: #1E1B4B; --body: #334155; --muted: #64748B;
+    --green-soft: #D1FAE5; --green-ink: #065F46; --red-soft: #FEE2E2; --red-ink: #991B1B;
+    --display: 'Plus Jakarta Sans', system-ui, sans-serif; --sans: 'DM Sans', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--body); font-family: var(--sans); font-size: 16px; line-height: 1.6; }
+  h1, h2, h3 { font-family: var(--display); color: var(--text); line-height: 1.2; letter-spacing: -0.01em; margin: 0; }
+  p { margin: 0; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+  /* Faixa do topo */
+  .aviso { background: var(--navy); color: #fff; text-align: center; padding: 13px 16px 12px; border-bottom: 3px solid var(--accent); }
+  .aviso strong { font-family: var(--display); font-weight: 800; font-size: 19px; }
+  .aviso mark { background: var(--accent); color: var(--navy); padding: 0 7px; border-radius: 6px; }
+  .aviso span { display: block; font-size: 14px; color: var(--indigo-border); margin-top: 3px; }
+
+  /* Capa */
+  .hero { padding: 48px 0 32px; }
+  .kicker { display: inline-block; font-size: 13px; font-weight: 700; color: var(--indigo); background: var(--indigo-light); border: 1px solid var(--indigo-border); padding: 4px 12px; border-radius: 999px; margin-bottom: 16px; }
+  .hero h1 { font-size: clamp(30px, 6vw, 44px); font-weight: 800; }
+  .hero h1 em { font-style: normal; color: var(--indigo); }
+  .hero p { margin-top: 14px; font-size: 18px; max-width: 620px; }
+
+  /* Progresso */
+  .progress { position: sticky; top: 0; z-index: 10; background: rgba(248,249,252,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 12px 0; }
+  .progress-row { display: flex; align-items: center; gap: 14px; }
+  .progress-label { font-size: 14px; font-weight: 700; color: var(--text); white-space: nowrap; }
+  .bar { flex: 1; height: 10px; background: var(--gray-cell); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--indigo); border-radius: 999px; transition: width .4s ease; }
+  .bar.done i { background: #10B981; }
+
+  /* Cartões */
+  section { margin: 28px 0; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px; box-shadow: 0 1px 2px rgba(30,27,75,.04), 0 10px 28px -12px rgba(30,27,75,.09); }
+  .card h2 { font-size: 24px; font-weight: 800; }
+  .card > p, .card .lead { margin-top: 10px; }
+
+  /* Antes de começar */
+  .prep { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+  .prep-item { border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: var(--bg); }
+  .prep-item h3 { font-size: 16px; margin-bottom: 6px; }
+  .prep-item ol { margin: 0; padding-left: 20px; font-size: 15px; }
+
+  /* Legenda */
+  .legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
+  .chip { border-radius: 12px; padding: 12px 14px; font-size: 14px; border: 1px solid; }
+  .chip b { display: block; font-size: 15px; }
+  .chip.y { background: var(--yellow-cell); border-color: var(--yellow-border); color: var(--yellow-ink); }
+  .chip.g { background: var(--gray-cell); border-color: var(--border-strong); color: var(--body); }
+  .chip.v { background: var(--green-soft); border-color: #6EE7B7; color: var(--green-ink); }
+  .chip.r { background: var(--red-soft); border-color: #FCA5A5; color: var(--red-ink); }
+
+  /* Mapa das abas */
+  .tabs-map { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .tabs-map a { text-decoration: none; font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--navy); background: var(--indigo-light); border: 1px solid var(--indigo-border); padding: 7px 12px; border-radius: 8px; }
+  .tabs-map a:hover { background: var(--indigo); color: #fff; }
+  .tabs-map .arrow { color: var(--muted); align-self: center; }
+
+  /* Etapas */
+  .step { scroll-margin-top: 70px; }
+  .step-head { display: flex; gap: 16px; align-items: flex-start; }
+  .num { flex-shrink: 0; width: 48px; height: 48px; border-radius: 14px; background: var(--navy); color: #fff; font-family: var(--display); font-weight: 800; font-size: 20px; display: grid; place-items: center; transition: background .3s; }
+  .step.is-done .num { background: #10B981; }
+  .tab-name { display: inline-block; font-family: var(--mono); font-size: 12px; color: var(--indigo); background: var(--indigo-light); padding: 2px 8px; border-radius: 6px; margin-bottom: 6px; }
+  .step h2 { font-size: 22px; }
+  .todo { margin: 18px 0 0; padding: 0; list-style: none; }
+  .todo li { position: relative; padding: 8px 0 8px 30px; border-bottom: 1px dashed var(--border); }
+  .todo li:last-child { border-bottom: 0; }
+  .todo li::before { content: ''; position: absolute; left: 4px; top: 15px; width: 10px; height: 10px; border-radius: 3px; background: var(--yellow-cell); border: 1.5px solid var(--yellow-border); }
+  .todo li.auto::before { background: var(--gray-cell); border-color: var(--border-strong); }
+
+  /* Mini planilha */
+  .sheet { margin-top: 18px; border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden; }
+  .sheet-top { background: var(--navy); color: #fff; font-family: var(--mono); font-size: 12px; padding: 8px 12px; display: flex; justify-content: space-between; gap: 8px; }
+  .sheet-top span:last-child { color: var(--indigo-border); }
+  .sheet-scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  table.wide { min-width: 520px; }
+  th { background: var(--gray-cell); color: var(--muted); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border-strong); }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: 0; }
+  td.n, th.n { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+  td.y { background: var(--yellow-cell); color: var(--yellow-ink); font-weight: 700; }
+  td.a { background: var(--gray-cell); font-weight: 700; color: var(--text); }
+  td.ok { background: var(--green-soft); color: var(--green-ink); font-weight: 700; }
+  td.bad { background: var(--red-soft); color: var(--red-ink); font-weight: 700; }
+  .ex { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+
+  .tip { margin-top: 16px; background: var(--yellow-cell); border: 1px solid var(--yellow-border); border-left: 5px solid var(--accent); border-radius: 10px; padding: 12px 14px; color: var(--yellow-ink); font-size: 15px; }
+  .tip b { color: #5B3F05; }
+
+  .check { margin-top: 20px; display: flex; align-items: center; gap: 10px; width: 100%; justify-content: center; font: 700 15px var(--sans); padding: 13px 16px; border-radius: 12px; border: 1.5px solid var(--indigo-border); background: var(--indigo-light); color: var(--indigo); cursor: pointer; transition: all .2s; }
+  .check:hover { border-color: var(--indigo); }
+  .step.is-done .check { background: var(--green-soft); border-color: #6EE7B7; color: var(--green-ink); }
+
+  /* Erros comuns */
+  .faq details { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-top: 10px; background: var(--bg); }
+  .faq summary { cursor: pointer; font-weight: 700; color: var(--text); }
+  .faq details p { margin-top: 8px; }
+
+  /* Final */
+  .final { text-align: center; background: var(--navy); color: #fff; border: 0; }
+  .final h2 { color: #fff; }
+  .final p { color: var(--indigo-border); max-width: 560px; margin: 10px auto 0; }
+  footer { text-align: center; font-size: 13px; color: var(--muted); padding: 24px 0 48px; }
+
+  @media (max-width: 680px) {
+    .card { padding: 22px 18px; border-radius: 16px; }
+    .prep { grid-template-columns: 1fr; }
+    .legend { grid-template-columns: 1fr 1fr; }
+    .num { width: 40px; height: 40px; font-size: 17px; border-radius: 12px; }
+    .step h2 { font-size: 19px; }
+    .aviso strong { font-size: 17px; }
+  }
+  @media print {
+    .progress, .check, .aviso { display: none; }
+    .card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="aviso" role="note">
+  <strong>🖥 Use a planilha no <mark>computador</mark></strong>
+  <span>Este tutorial você pode ler no celular. Já para preencher a planilha, abra no PC ou notebook.</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">Tutorial · Planilha de Precificação</span>
+    <h1>Como usar sua planilha, <em>passo a passo</em></h1>
+    <p>Siga as 7 etapas na ordem. Em cada uma você só preenche os campos amarelos, e a planilha faz todas as contas sozinha. Marque cada etapa como concluída para acompanhar seu progresso.</p>
+  </div>
+</header>
+
+<div class="progress">
+  <div class="wrap progress-row">
+    <span class="progress-label" id="progressLabel">0 de 7 etapas</span>
+    <div class="bar" id="bar"><i id="barFill"></i></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ANTES DE COMEÇAR -->
+  <section class="card">
+    <h2>Antes de começar</h2>
+    <p class="lead">Escolha onde vai usar a planilha. As abas e os campos são os mesmos nas duas versões.</p>
+    <div class="prep">
+      <div class="prep-item">
+        <h3>📗 No Excel</h3>
+        <ol>
+          <li>Baixe o arquivo da planilha no computador.</li>
+          <li>Abra com o Excel.</li>
+          <li>Se aparecer uma faixa amarela de "Modo de exibição protegido", clique em <b>Habilitar edição</b>.</li>
+        </ol>
+      </div>
+      <div class="prep-item">
+        <h3>📊 No Google Planilhas</h3>
+        <ol>
+          <li>Abra o link da planilha com sua conta Google.</li>
+          <li>Vá em <b>Arquivo → Fazer uma cópia</b>.</li>
+          <li>Use sempre a sua cópia, que fica salva no seu Google Drive.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h2 style="font-size:19px;margin-top:26px">Entenda as cores</h2>
+    <div class="legend">
+      <div class="chip y"><b>Amarelo</b>Você preenche</div>
+      <div class="chip g"><b>Cinza</b>Calcula sozinho</div>
+      <div class="chip v"><b>Verde</b>Preço saudável</div>
+      <div class="chip r"><b>Vermelho</b>Alerta de preço</div>
+    </div>
+    <div class="tip"><b>Regra de ouro:</b> nunca digite nos campos cinzas. Eles têm as fórmulas, e se você apagar uma, os cálculos param de funcionar.</div>
+
+    <h2 style="font-size:19px;margin-top:26px">A ordem das abas</h2>
+    <div class="tabs-map">
+      <a href="#etapa-1">MEU NEGÓCIO</a><span class="arrow">→</span>
+      <a href="#etapa-2">CUSTOS FIXOS</a><span class="arrow">→</span>
+      <a href="#etapa-3">INGREDIENTES</a><span class="arrow">→</span>
+      <a href="#etapa-4">FICHAS</a><span class="arrow">→</span>
+      <a href="#etapa-5">PRODUTOS E PREÇOS</a><span class="arrow">→</span>
+      <a href="#etapa-7">META DO MÊS</a>
+    </div>
+    <p class="ex" style="margin-top:12px">A primeira aba, COMECE AQUI, mostra esse mesmo resumo dentro da planilha.</p>
+  </section>
+
+  <!-- ETAPA 1 -->
+  <section class="card step" id="etapa-1" data-step="1">
+    <div class="step-head">
+      <div class="num">1</div>
+      <div>
+        <span class="tab-name">Aba MEU NEGÓCIO</span>
+        <h2>Configure o seu negócio</h2>
+        <p>Aqui você conta para a planilha quanto quer ganhar e como trabalha. Esses números entram no preço de todos os produtos.</p>
+      </div>
+    </div>
+    <ul class="todo">
+      <li><b>Quanto deseja ganhar por mês:</b> o salário que você quer tirar do negócio.</li>
+      <li><b>Horas de produção mensal:</b> quantas horas por mês você passa produzindo.</li>
+      <li><b>Taxa da maquininha ou aplicativo:</b> a porcentagem que eles cobram por venda.</li>
+      <li><b>Impostos sobre vendas:</b> a porcentagem de imposto, se você paga.</li>
+      <li><b>Margem de lucro desejada:</b> quanto a mais você quer ganhar em cima do custo.</li>
+      <li><b>Unidades vendidas por mês:</b> quantas unidades, somando todos os produtos, você vende em média.</li>
+      <li class="auto"><b>Valor da sua hora de trabalho:</b> calculado sozinho.</li>
+    </ul>
+    <div class="sheet">
+      <div class="sheet-top"><span>MEU NEGÓCIO</span><span>C10 = C4 / C5</span></div>
+      <div class="sheet-scroll"><table>
+        <tr><th>Informação</th><th class="n">Valor</th></tr>
+        <tr><td>Quanto deseja ganhar por mês</td><td class="n y">R$ 3.500,00</td></tr>
+        <tr><td>Horas de produção mensal</td><td class="n y">160 h</td></tr>
+        <tr><td>Taxa da maquininha ou aplicativo</td><td class="n y">4,5%</td></tr>
+        <tr><td>Impostos sobre vendas</td><td class="n y">5,5%</td></tr>
+        <tr><td>Margem de lucro desejada</td><td class="n y">25,0%</td></tr>
+        <tr><td>Unidades vendidas mensalmente</td><td class="n y">650 un</td></tr>
+        <tr><td>Valor da sua hora de trabalho</td><td class="n a">R$ 21,88/h</td></tr>
+      </table></div>
+    </div>
+    <p class="ex">Valores ilustrativos. Use os seus.</p>
+    <div class="tip"><b>Dica:</b> seja realista nas horas. Conte o tempo de preparo, de embalar e de limpar a cozinha. Se colocar menos horas do que trabalha de verdade, o valor da sua hora fica alto demais e o preço também.</div>
+    <button class="check" type="button">☐ Marcar etapa como concluída</button>
+  </section>
+
+  <!-- ETAPA 2 -->
+  <section class="card step" id="etapa-2" data-step="2">
+    <div class="step-head">
+      <div class="num">2</div>
+      <div>
+        <span class="tab-name">Aba CUSTOS FIXOS</span>
+        <h2>Lance seus custos fixos</h2>
+        <p>São as contas que chegam todo mês, vendendo muito ou pouco. A planilha divide esse total entre as unidades que você vende.</p>
+      </div>
+    </div>
+    <ul class="todo">
+      <li>Gás e energia elétrica.</li>
+      <li>Internet e celular.</li>
+      <li>DAS do MEI.</li>
+      <li>Embalagens de apoio e outras despesas do mês.</li>
+      <li class="auto"><b>Total mensal</b> e <b>custo fixo por unidade:</b> calculados sozinhos.</li>
+    </ul>
+    <div class="sheet">
+      <div class="sheet-top"><span>CUSTOS FIXOS</span><span>Rateio por unidade</span></div>
+      <div class="sheet-scroll"><table>
+        <tr><th>Despesa mensal</th><th class="n">Valor</th></tr>
+        <tr><td>Gás</td><td class="n y">R$ 120,00</td></tr>
+        <tr><td>Energia elétrica</td><td class="n y">R$ 135,00</td></tr>
+        <tr><td>Internet e celular</td><td class="n y">R$ 110,00</td></tr>
+        <tr><td>DAS do MEI</td><td class="n y">R$ 75,00</td></tr>
+        <tr><td>Embalagens e outras despesas</td><td class="n y">R$ 120,00</td></tr>
+        <tr><td><b>Total de custos fixos</b></td><td class="n a">R$ 560,00</td></tr>
+        <tr><td><b>Custo fixo por unidade</b></td><td class="n a">R$ 0,86</td></tr>
+      </table></div>
+    </div>
+    <p class="ex">Valores ilustrativos. Use os seus.</p>
+    <div class="tip"><b>Dica:</b> se você usa a mesma energia e o mesmo gás da casa, coloque só a parte que o negócio gasta. Uma estimativa honesta já é muito melhor do que deixar em branco.</div>
+    <button class="check" type="button">☐ Marcar etapa como concluída</button>
+  </section>
+
+  <!-- ETAPA 3 -->
+  <section class="card step" id="etapa-3" data-step="3">
+    <div class="step-head">
+      <div class="num">3</div>
+      <div>
+        <span class="tab-name">Aba INGREDIENTES</span>
+        <h2>Cadastre ingredientes e embalagens</h2>
+        <p>Cadastre tudo o que você compra para produzir: ingredientes, potes, forminhas, fitas. A planilha descobre o preço de cada grama, ml ou unidade.</p>
+      </div>
+    </div>
+    <ul class="todo">
+      <li><b>Nome</b> do ingrediente ou material.</li>
+      <li><b>Unidade:</b> g, ml ou un.</li>
+      <li><b>Quantidade da embalagem</b> que você compra (ex.: 395 para uma lata de 395 g).</li>
+      <li><b>Preço pago</b> na embalagem inteira.</li>
+      <li class="auto"><b>Custo por unidade:</b> calculado sozinho.</li>
+    </ul>
+    <div class="sheet">
+      <div class="sheet-top"><span>INGREDIENTES</span><span>Custo = Preço ÷ Quantidade</span></div>
+      <div class="sheet-scroll"><table class="wide">
+        <tr><th>Ingrediente</th><th>Unid.</th><th class="n">Qtd. emb.</th><th class="n">Preço pago</th><th class="n">Custo/unid.</th></tr>
+        <tr><td class="y">Leite condensado</td><td class="y">g</td><td class="n y">395</td><td class="n y">R$ 7,20</td><td class="n a">R$ 0,0182</td></tr>
+        <tr><td class="y">Chocolate nobre 50%</td><td class="y">g</td><td class="n y">1000</td><td class="n y">R$ 68,00</td><td class="n a">R$ 0,0680</td></tr>
+        <tr><td class="y">Pote 250 ml com tampa</td><td class="y">un</td><td class="n y">50</td><td class="n y">R$ 45,00</td><td class="n a">R$ 0,9000</td></tr>
+      </table></div>
+    </div>
+    <p class="ex">Valores ilustrativos. Use os seus.</p>
+    <div class="tip"><b>Atenção à unidade:</b> se a embalagem é de 1 kg, escreva <b>1000</b> em gramas, não "1". Esse é o erro mais comum e deixa o custo mil vezes errado.</div>
+    <button class="check" type="button">☐ Marcar etapa como concluída</button>
+  </section>
+
+  <!-- ETAPA 4 -->
+  <section class="card step" id="etapa-4" data-step="4">
+    <div class="step-head">
+      <div class="num">4</div>
+      <div>
+        <span class="tab-name">Aba FICHAS</span>
+        <h2>Monte a ficha de cada receita</h2>
+        <p>Para cada produto, escolha os ingredientes já cadastrados e diga quanto usa de cada um numa receita completa (uma fornada, uma panela).</p>
+      </div>
+    </div>
+    <ul class="todo">
+      <li><b>Ingrediente:</b> escolha um dos que você cadastrou na etapa 3.</li>
+      <li><b>Quantidade usada</b> na receita, na mesma unidade do cadastro.</li>
+      <li class="auto"><b>Custo de cada ingrediente</b> e <b>custo total da receita:</b> calculados sozinhos.</li>
+    </ul>
+    <div class="sheet">
+      <div class="sheet-top"><span>FICHAS — Brigadeiro Gourmet (30 un)</span><span>Total = SOMA</span></div>
+      <div class="sheet-scroll"><table>
+        <tr><th>Ingrediente</th><th class="n">Qtd. usada</th><th class="n">Custo na receita</th></tr>
+        <tr><td class="y">Leite condensado</td><td class="n y">395 g</td><td class="n a">R$ 7,20</td></tr>
+        <tr><td class="y">Creme de leite</td><td class="n y">100 g</td><td class="n a">R$ 1,95</td></tr>
+        <tr><td class="y">Chocolate nobre 50%</td><td class="n y">120 g</td><td class="n a">R$ 8,16</td></tr>
+        <tr><td class="y">Granulado + forminhas</td><td class="n y">100 g/un</td><td class="n a">R$ 11,19</td></tr>
+        <tr><td><b>Custo total da receita</b></td><td></td><td class="n a">R$ 28,50</td></tr>
+      </table></div>
+    </div>
+    <p class="ex">Valores ilustrativos. Use os seus.</p>
+    <div class="tip"><b>Não esqueça a embalagem:</b> forminha, pote, tampa e etiqueta também entram na ficha. É dinheiro que sai a cada unidade vendida.</div>
+    <button class="check" type="button">☐ Marcar etapa como concluída</button>
+  </section>
+
+  <!-- ETAPA 5 -->
+  <section class="card step" id="etapa-5" data-step="5">
+    <div class="step-head">
+      <div class="num">5</div>
+      <div>
+        <span class="tab-name">Aba PRODUTOS E PREÇOS</span>
+        <h2>Informe rendimento, tempo e preço atual</h2>
+        <p>Com só três números por produto, a planilha divide todos os custos pelo que a receita rende.</p>
+      </div>
+    </div>
+    <ul class="todo">
+      <li><b>Rendimento:</b> quantas unidades saem de uma receita.</li>
+      <li><b>Tempo de produção:</b> quantos minutos leva para fazer a receita inteira.</li>
+      <li><b>Preço atual:</b> quanto você cobra hoje por unidade.</li>
+    </ul>
+    <div class="sheet">
+      <div class="sheet-top"><span>PRODUTOS E PREÇOS</span><span>Dados da receita</span></div>
+      <div class="sheet-scroll"><table class="wide">
+        <tr><th>Produto</th><th class="n">Rendimento</th><th class="n">Tempo</th><th class="n">Preço atual</th></tr>
+        <tr><td>Brigadeiro Gourmet</td><td class="n y">30 un</td><td class="n y">50 min</td><td class="n y">R$ 2,50</td></tr>
+        <tr><td>Bolo de Pote 250 ml</td><td class="n y">12 un</td><td class="n y">80 min</td><td class="n y">R$ 12,50</td></tr>
+      </table></div>
+    </div>
+    <p class="ex">Valores ilustrativos. Use os seus.</p>
+    <div class="tip"><b>Dica:</b> o tempo é da receita inteira, não de cada unidade. A planilha divide sozinha.</div>
+    <button class="check" type="button">☐ Marcar etapa como concluída</button>
+  </section>
+
+  <!-- ETAPA 6 -->
+  <section class="card step" id="etapa-6" data-step="6">
+    <div class="step-head">
+      <div class="num">6</div>
+      <div>
+        <span class="tab-name">Aba PRODUTOS E PREÇOS</span>
+        <h2>Confira os preços calculados</h2>
+        <p>Agora é só ler o resultado. Na mesma aba aparecem, para cada produto:</p>
+      </div>
+    </div>
+    <ul class="todo">
+      <li class="auto"><b>Custo real:</b> ingredientes + seu trabalho + parte dos custos fixos, por unidade.</li>
+      <li class="auto"><b>Preço mínimo:</b> o custo real com taxas e impostos. Abaixo dele, você perde dinheiro.</li>
+      <li class="auto"><b>Preço sugerido:</b> o preço mínimo com a sua margem de lucro.</li>
+      <li class="auto"><b>Situação:</b> fica vermelha se o seu preço atual está abaixo do mínimo e verde se está adequado.</li>
+    </ul>
+    <div class="sheet">
+      <div class="sheet-top"><span>PRODUTOS E PREÇOS</span><span>Resultado</span></div>
+      <div class="sheet-scroll"><table class="wide">
+        <tr><th>Produto</th><th class="n">Custo real</th><th class="n">Mínimo</th><th class="n">Sugerido</th><th>Situação</th></tr>
+        <tr><td>Brigadeiro Gourmet</td><td class="n a">R$ 2,42</td><td class="n a">R$ 2,69</td><td class="n a">R$ 3,72</td><td class="bad">Abaixo do mínimo</td></tr>
+        <tr><td>Bolo de Pote 250 ml</td><td class="n a">R$ 7,90</td><td class="n a">R$ 8,78</td><td class="n a">R$ 12,15</td><td class="ok">Preço adequado</td></tr>
+      </table></div>
+    </div>
+    <p class="ex">Valores ilustrativos. Use os seus.</p>
+    <div class="tip"><b>Deu vermelho?</b> Não precisa subir tudo de uma vez. Você pode ajustar o preço aos poucos, revisar a receita ou criar um kit. O importante é não continuar vendendo abaixo do mínimo.</div>
+    <button class="check" type="button">☐ Marcar etapa como concluída</button>
+  </section>
+
+  <!-- ETAPA 7 -->
+  <section class="card step" id="etapa-7" data-step="7">
+    <div class="step-head">
+      <div class="num">7</div>
+      <div>
+        <span class="tab-name">Aba META DO MÊS</span>
+        <h2>Simule sua meta do mês</h2>
+        <p>Digite quantas unidades de cada produto pretende vender no mês e veja quanto entra, quanto sai e quanto sobra para você.</p>
+      </div>
+    </div>
+    <ul class="todo">
+      <li><b>Quantidade da meta</b> de cada produto.</li>
+      <li class="auto"><b>Faturamento, custos + taxas e saldo estimado:</b> calculados sozinhos.</li>
+    </ul>
+    <div class="sheet">
+      <div class="sheet-top"><span>META DO MÊS</span><span>Saldo = Faturamento − Custos</span></div>
+      <div class="sheet-scroll"><table class="wide">
+        <tr><th>Produto</th><th class="n">Meta</th><th class="n">Faturamento</th><th class="n">Custos + taxas</th><th class="n">Saldo</th></tr>
+        <tr><td>Brigadeiro Gourmet</td><td class="n y">400 un</td><td class="n a">R$ 1.488,00</td><td class="n a">R$ 1.116,80</td><td class="n a">R$ 371,20</td></tr>
+        <tr><td>Bolo de Pote 250 ml</td><td class="n y">250 un</td><td class="n a">R$ 3.037,50</td><td class="n a">R$ 2.278,75</td><td class="n a">R$ 758,75</td></tr>
+        <tr><td><b>Total do mês</b></td><td class="n a">650 un</td><td class="n a">R$ 4.525,50</td><td class="n a">R$ 3.395,55</td><td class="n ok">R$ 1.129,95</td></tr>
+      </table></div>
+    </div>
+    <p class="ex">Valores ilustrativos. É uma simulação, não garantia de resultado.</p>
+    <div class="tip"><b>Dica:</b> teste quantidades diferentes para descobrir quanto precisa vender para chegar no salário que você colocou na etapa 1.</div>
+    <button class="check" type="button">☐ Marcar etapa como concluída</button>
+  </section>
+
+  <!-- ERROS COMUNS -->
+  <section class="card faq">
+    <h2>Dúvidas e erros comuns</h2>
+    <details>
+      <summary>Apareceu um erro como #DIV/0! ou #REF!</summary>
+      <p>#DIV/0! normalmente some quando você preenche o campo amarelo que estava vazio (por exemplo, rendimento ou horas). #REF! aparece quando uma fórmula foi apagada. Desfaça com Ctrl+Z ou volte a uma cópia original da planilha.</p>
+    </details>
+    <details>
+      <summary>O custo de um ingrediente ficou estranho, muito alto ou muito baixo</summary>
+      <p>Confira a unidade na aba Ingredientes. A quantidade da embalagem e a quantidade usada na ficha precisam estar na mesma unidade (g com g, ml com ml).</p>
+    </details>
+    <details>
+      <summary>O preço de um ingrediente mudou. O que faço?</summary>
+      <p>Atualize só o preço pago na aba Ingredientes. Todas as fichas e preços que usam esse ingrediente se ajustam sozinhos.</p>
+    </details>
+    <details>
+      <summary>Posso preencher pelo celular?</summary>
+      <p>Até abre, mas as abas e colunas ficam pequenas e é fácil digitar no lugar errado. Para preencher, use o computador ou notebook.</p>
+    </details>
+    <details>
+      <summary>Preciso refazer tudo todo mês?</summary>
+      <p>Não. As etapas 1 a 5 você faz uma vez e só atualiza quando algo mudar (preço de ingrediente, conta de luz, receita nova). A etapa 7 você pode usar todo mês para planejar.</p>
+    </details>
+  </section>
+
+  <section class="card final">
+    <h2>Pronto! Agora você sabe quanto cobrar 🎉</h2>
+    <p>Revise seus números sempre que um ingrediente ou uma conta mudar de preço. Assim seu preço continua certo e o lucro continua no seu bolso.</p>
+  </section>
+</main>
+
+<footer>Planilha de Precificação · Tutorial de uso</footer>
+
+<script>
+  (function () {
+    var KEY = 'tutorial-precificacao-etapas';
+    var done = {};
+    try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; }
+    var steps = document.querySelectorAll('.step');
+    var label = document.getElementById('progressLabel');
+    var bar = document.getElementById('bar');
+    var fill = document.getElementById('barFill');
+
+    function render() {
+      var count = 0;
+      steps.forEach(function (s) {
+        var n = s.getAttribute('data-step');
+        var isDone = !!done[n];
+        if (isDone) count++;
+        s.classList.toggle('is-done', isDone);
+        s.querySelector('.num').textContent = isDone ? '✓' : n;
+        s.querySelector('.check').textContent = isDone ? '✓ Etapa concluída' : '☐ Marcar etapa como concluída';
+      });
+      label.textContent = count === steps.length ? 'Tudo pronto! 🎉' : count + ' de ' + steps.length + ' etapas';
+      fill.style.width = (count / steps.length * 100) + '%';
+      bar.classList.toggle('done', count === steps.length);
+    }
+
+    steps.forEach(function (s) {
+      s.querySelector('.check').addEventListener('click', function () {
+        var n = s.getAttribute('data-step');
+        done[n] = !done[n];
+        try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
+        render();
+        if (done[n]) {
+          var next = document.getElementById('etapa-' + (Number(n) + 1));
+          if (next) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+    render();
+  })();
+</script>
+</body>
+</html>
