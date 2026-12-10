@@ -232,18 +232,43 @@
          TOP BAR — 3-ZONE CONTRACT
          ===================================================================== */
       .aviso-computador {
-        background: var(--yellow-cell);
-        border-bottom: 1px solid var(--yellow-border);
-        color: var(--yellow-ink);
-        font-family: var(--font-body);
-        font-size: 14px;
-        line-height: 1.4;
+        background: var(--navy);
+        color: #FFFFFF;
         text-align: center;
-        padding: 9px 16px;
+        padding: 14px 16px 13px;
+        border-bottom: 3px solid #FACC15;
       }
-      .aviso-computador svg { vertical-align: -3px; margin-right: 6px; }
-      .aviso-computador strong { font-weight: 700; }
-      @media (max-width: 600px) { .aviso-computador { font-size: 13px; padding: 8px 12px; } }
+      .aviso-computador .aviso-titulo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 22px;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+        margin: 0;
+      }
+      .aviso-computador .aviso-titulo mark {
+        background: #FACC15;
+        color: var(--navy);
+        padding: 0 8px;
+        border-radius: 6px;
+      }
+      .aviso-computador .aviso-titulo svg { flex-shrink: 0; color: #FACC15; }
+      .aviso-computador .aviso-sub {
+        font-family: var(--font-body);
+        font-size: 15px;
+        color: #C7D2FE;
+        margin: 5px 0 0;
+      }
+      @media (max-width: 600px) {
+        .aviso-computador { padding: 12px 14px 11px; }
+        .aviso-computador .aviso-titulo { font-size: 18px; gap: 8px; }
+        .aviso-computador .aviso-titulo svg { width: 22px; height: 22px; }
+        .aviso-computador .aviso-sub { font-size: 13.5px; }
+      }
 
       .site-header {
         position: sticky;
@@ -2467,8 +2492,11 @@
   </head>
   <body>
     <div class="aviso-computador" role="note">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-      Pode comprar pelo celular. <strong>Para usar a planilha, abra no computador</strong> — no celular ela não fica tão boa.
+      <p class="aviso-titulo">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span>Use a planilha no <mark>computador</mark></span>
+      </p>
+      <p class="aviso-sub">Pode comprar pelo celular — mas para preencher, abra no PC ou notebook.</p>
     </div>
     <!-- ===================================================================
          HEADER — 3-ZONE TOP BAR CONTRACT
