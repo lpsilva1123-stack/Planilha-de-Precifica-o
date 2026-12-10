@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teste: você está tendo lucro ou pagando para trabalhar?</title>
+<meta name="description" content="Teste grátis de 1 minuto para quem vende doces, salgados, artesanato e produção caseira: descubra se o seu preço dá lucro de verdade.">
+<meta name="theme-color" content="#1E1B4B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1153318964113914');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1153318964113914&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
+<style>
+  :root{
+    --navy:#1E1B4B; --indigo:#4F46E5; --indigo-l:#EEF2FF; --indigo-b:#C7D2FE;
+    --yellow:#FFF7D6; --yellow-b:#E8D27C; --bg:#F8F9FC; --card:#FFFFFF; --border:#E2E8F0;
+    --text:#334155; --muted:#64748B; --green:#D1FAE5; --green-i:#065F46; --red:#FEE2E2; --red-i:#991B1B;
+    --amber:#F59E0B;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;line-height:1.5;min-height:100vh;display:flex;justify-content:center;padding:16px 14px 40px}
+  .wrap{width:100%;max-width:520px}
+  h1,h2,.profile,.big{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--navy)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--navy);margin-bottom:14px}
+  .brand .logo{width:32px;height:32px;border-radius:9px;background:var(--navy);display:grid;place-items:center}
+  .progress{height:8px;background:var(--indigo-l);border-radius:99px;overflow:hidden;margin-bottom:6px;display:none}
+  .progress i{display:block;height:100%;width:0;background:var(--indigo);transition:width .4s ease}
+  .step-label{font-size:12px;color:var(--muted);margin-bottom:12px;display:none}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px 20px;box-shadow:0 8px 30px rgba(30,27,75,.06);animation:in .35s ease}
+  @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  h2{font-size:21px;line-height:1.3;margin-bottom:16px}
+  p{margin-bottom:12px}
+  .pill{display:inline-block;background:var(--indigo-l);color:var(--indigo);font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px;margin-bottom:12px}
+  .statement{background:var(--yellow);border:1px solid var(--yellow-b);border-radius:14px;padding:16px;margin-bottom:16px;font-size:17px;font-weight:700;color:var(--navy)}
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{width:100%;text-align:left;background:#fff;color:var(--navy);border:2px solid var(--border);border-radius:14px;padding:15px 16px;font-size:16px;font-family:inherit;font-weight:500;cursor:pointer;display:flex;gap:12px;align-items:center;transition:.15s}
+  .opt:hover{border-color:var(--indigo-b);background:#FAFBFF}
+  .opt .ic{width:28px;height:28px;border-radius:8px;background:var(--indigo-l);color:var(--indigo);display:grid;place-items:center;font-weight:800;flex:0 0 auto;font-size:13px}
+  .opt.sel{border-color:var(--indigo);background:var(--indigo-l)}
+  .opt.right{border-color:#34D399;background:var(--green)}
+  .opt.wrong{border-color:#F87171;background:var(--red)}
+  .feedback{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--indigo-l);border-left:4px solid var(--indigo);font-size:15px;color:var(--navy);display:none}
+  .btn{display:block;width:100%;border:0;border-radius:14px;padding:17px 18px;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer;background:var(--indigo);color:#fff;text-align:center;text-decoration:none;box-shadow:0 10px 24px rgba(79,70,229,.28)}
+  .btn:active{transform:scale(.98)}
+  .btn.buy{background:#16A34A;box-shadow:0 10px 24px rgba(22,163,74,.3)}
+  .btn.pulse{animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(79,70,229,.45)}50%{box-shadow:0 0 0 12px rgba(79,70,229,0)}}
+  .btn.buy.pulse{animation:pulseg 1.8s infinite}
+  @keyframes pulseg{0%,100%{box-shadow:0 0 0 0 rgba(22,163,74,.45)}50%{box-shadow:0 0 0 12px rgba(22,163,74,0)}}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-weight:700;color:var(--navy);margin-bottom:6px;font-size:15px}
+  .field .in{display:flex;align-items:center;background:var(--yellow);border:2px solid var(--yellow-b);border-radius:12px;padding:0 14px}
+  .field .in span{color:var(--muted);font-weight:700}
+  .field input{flex:1;border:0;background:transparent;padding:14px 8px;font-size:18px;font-family:inherit;color:#1D4ED8;font-weight:700;outline:none;width:100%}
+  .err{color:var(--red-i);font-size:13px;margin:-6px 0 10px;display:none}
+  .small{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+  .loader{text-align:center;padding:26px 6px}
+  .spin{width:54px;height:54px;border:5px solid var(--indigo-l);border-top-color:var(--indigo);border-radius:50%;margin:0 auto 18px;animation:sp .9s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .result-tag{font-size:13px;color:var(--muted)}
+  .profile{font-size:27px;font-weight:800;line-height:1.15;margin:2px 0 12px}
+  .profile.bad{color:#B91C1C}.profile.mid{color:#B45309}.profile.ok{color:#047857}
+  .calc{border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:16px 0}
+  .calc .row{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid var(--border);font-size:15px}
+  .calc .row:last-child{border-bottom:0}
+  .calc .row b{color:var(--navy);white-space:nowrap}
+  .calc .row.hl{background:var(--indigo-l);font-weight:700;color:var(--navy)}
+  .alert{border-radius:14px;padding:16px;margin:14px 0;font-size:16px}
+  .alert.bad{background:var(--red);color:var(--red-i)}
+  .alert.mid{background:#FEF3C7;color:#92400E}
+  .alert.ok{background:var(--green);color:var(--green-i)}
+  .alert .big{font-size:30px;font-weight:800;display:block;line-height:1.1;margin:4px 0;color:inherit}
+  .box{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin:14px 0}
+  .box h3{font-family:'Plus Jakarta Sans',sans-serif;color:var(--navy);font-size:15px;margin-bottom:6px}
+  .box p{margin:0;font-size:14px}
+  .offer{border:2px solid var(--indigo);border-radius:16px;padding:18px 16px;margin-top:18px;background:#fff}
+  .offer h2{font-size:20px;margin-bottom:8px}
+  .checks{list-style:none;margin:8px 0 14px}
+  .checks li{padding:6px 0 6px 28px;position:relative;font-size:15px;color:var(--navy)}
+  .checks li:before{content:"✓";position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:50%;background:var(--green);color:var(--green-i);display:grid;place-items:center;font-size:12px;font-weight:800}
+  .price{display:flex;align-items:baseline;gap:8px;margin:6px 0 14px}
+  .price .now{font-family:'Plus Jakarta Sans',sans-serif;font-size:34px;font-weight:800;color:var(--navy)}
+  .price .lbl{font-size:14px;color:var(--muted)}
+  .link2{display:block;text-align:center;margin-top:12px;color:var(--indigo);font-weight:700;font-size:14px}
+  .note{font-size:11.5px;color:var(--muted);margin-top:8px}
+  footer{margin-top:24px;font-size:11px;color:#94A3B8;text-align:center}
+  .hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFC23D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span> TESTE DO PREÇO CERTO</div>
+  <div class="progress" id="prog"><i id="progBar"></i></div>
+  <div class="step-label" id="stepLabel"></div>
+  <div id="app"></div>
+  <footer>Teste gratuito e independente. Os valores do resultado são estimativas.</footer>
+</div>
+
+<script>
+(function(){
+  var CHECKOUT = "https://pay.kiwify.com.br/3mR7DDZ";
+  var SALES = "/";
+  var app = document.getElementById("app"), prog = document.getElementById("prog"),
+      progBar = document.getElementById("progBar"), stepLabel = document.getElementById("stepLabel");
+  var A = {};
+  function track(ev, data, std){ try{ if(typeof fbq==="function"){ std ? fbq("track", ev, data||{}) : fbq("trackCustom", ev, data||{}); } }catch(e){} }
+  function brl(v){ return "R$ " + v.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+
+  var TESTES = {
+    "1": {s:"“Se o ingrediente custou R$ 10, vender por R$ 20 já garante lucro.”", correct:"e",
+          fb:"<b>Gabarito: ERRADO.</b> Esse cálculo esquece embalagem, gás, luz, taxa da maquininha e, principalmente, o seu tempo de trabalho. Muita gente que vende pelo dobro do ingrediente está empatando ou pagando para trabalhar sem perceber."},
+    "2": {s:"“Gás e luz não precisam entrar no preço, porque você já paga essas contas de qualquer jeito.”", correct:"e",
+          fb:"<b>Gabarito: ERRADO.</b> O gás do forno e a luz da batedeira só existem porque você está produzindo. Se não entram no preço, quem paga é o seu bolso, todo mês."},
+    "3": {s:"“O seu tempo de trabalho deve entrar no preço do produto.”", correct:"c",
+          fb:"<b>Gabarito: CERTO.</b> Se o seu tempo não está no preço, você trabalha de graça. O lucro é o que sobra <b>depois</b> de pagar o seu trabalho, não o seu salário."}
+  };
+  var qv = "1";
+  try{ var p = new URLSearchParams(location.search).get("q"); if(TESTES[p]) qv = p; }catch(e){}
+
+  var Q = [
+    {id:"teste", quiz:true, t:"Certo ou errado?", o:[["✓","Certo","c"],["✕","Errado","e"]]},
+    {id:"vende", t:"O que você vende?", o:[["1","Doces, bolos e confeitaria","doces"],["2","Salgados, marmitas ou comida","comida"],["3","Artesanato, costura ou decoração","arte"],["4","Cosméticos, sabonetes ou velas","cosm"],["5","Outra coisa","outro"]]},
+    {id:"como", t:"Como você define o preço hoje?", o:[["1","Olho quanto os outros cobram","conc"],["2","Multiplico o custo dos ingredientes por 2 ou 3","mult"],["3","Vou no chute, no que acho justo","chute"],["4","Faço um cálculo com todos os custos","calc"]]},
+    {id:"tempo", t:"O seu tempo de trabalho entra no preço?", o:[["1","Sim, calculo o valor da minha hora","sim"],["2","Não","nao"],["3","Não sei como colocar","naosei"]]},
+    {id:"custos", t:"Gás, luz, embalagem e taxa da maquininha entram na conta?", o:[["1","Sim, todos","todos"],["2","Só alguns","alguns"],["3","Nenhum","nenhum"]]},
+    {id:"sobra", t:"No fim do mês, sobra dinheiro?", o:[["1","Sobra bem","bem"],["2","Sobra pouco","pouco"],["3","Não sei dizer","naosei"],["4","Falta dinheiro","falta"]]},
+    {id:"calc", calc:true, t:"Agora a parte mais importante: vamos fazer a conta."}
+  ];
+  Q[0].s = TESTES[qv].s; Q[0].correct = TESTES[qv].correct; Q[0].fb = TESTES[qv].fb;
+
+  function setProgress(i){ prog.style.display="block"; stepLabel.style.display="block";
+    progBar.style.width = Math.round(i/Q.length*100)+"%"; stepLabel.textContent = "Pergunta "+(i+1)+" de "+Q.length; }
+  function hideProgress(){ prog.style.display="none"; stepLabel.style.display="none"; }
+
+  function ask(i){
+    if(i>=Q.length){ return loading(); }
+    var q = Q[i]; setProgress(i); window.scrollTo({top:0,behavior:"smooth"});
+    if(q.calc){ return calcStep(i); }
+    var h = '<div class="card">';
+    if(i===0){ h += '<div class="pill">Teste rápido de precificação</div>'; }
+    h += '<h2>'+q.t+'</h2>';
+    if(q.s){ h += '<div class="statement">'+q.s+'</div>'; }
+    h += '<div class="opts">';
+    q.o.forEach(function(o,k){ h += '<button class="opt" data-k="'+k+'"><span class="ic">'+o[0]+'</span><span>'+o[1]+'</span></button>'; });
+    h += '</div>';
+    if(q.quiz){ h += '<div class="feedback" id="fb">'+q.fb+'<br><br>Responda mais 6 perguntas rápidas e veja <b>quanto você pode estar perdendo</b> em cada venda.</div><button class="btn pulse hide" id="next" style="margin-top:14px">Fazer o teste →</button>'; }
+    h += '</div>';
+    app.innerHTML = h;
+    var btns = app.querySelectorAll(".opt");
+    btns.forEach(function(b){
+      b.onclick = function(){
+        var o = q.o[+b.dataset.k]; A[q.id] = o[2];
+        if(i===0){ track("QuizStart"); }
+        if(q.quiz){
+          btns.forEach(function(x){ x.disabled=true; if(q.o[+x.dataset.k][2]===q.correct) x.classList.add("right"); });
+          if(o[2]!==q.correct) b.classList.add("wrong");
+          A.acertou = (o[2]===q.correct);
+          document.getElementById("fb").style.display="block";
+          var n = document.getElementById("next"); n.classList.remove("hide"); n.onclick = function(){ ask(i+1); };
+        } else { b.classList.add("sel"); setTimeout(function(){ ask(i+1); }, 260); }
+      };
+    });
+  }
+
+  function num(v){ v = String(v||"").replace(/[^\d,\.]/g,""); if(v.indexOf(",")>-1){ v = v.replace(/\./g,"").replace(",","."); } return parseFloat(v); }
+
+  function calcStep(i){
+    app.innerHTML =
+      '<div class="card"><h2>Agora a parte mais importante: vamos fazer a conta.</h2>'+
+      '<p>Pense no produto que você <b>mais vende</b>.</p>'+
+      '<div class="field"><label for="fp">Por quanto você vende 1 unidade?</label><div class="in"><span>R$</span><input id="fp" inputmode="decimal" placeholder="3,00"></div></div>'+
+      '<div class="field"><label for="fi">Quanto gasta de ingredientes ou materiais em 1 unidade?</label><div class="in"><span>R$</span><input id="fi" inputmode="decimal" placeholder="1,20"></div></div>'+
+      '<div class="field"><label for="fu">Quantas unidades você consegue fazer em 1 hora?</label><div class="in"><input id="fu" inputmode="numeric" placeholder="15"><span>un/h</span></div></div>'+
+      '<div class="err" id="er">Preencha os três campos com números maiores que zero.</div>'+
+      '<button class="btn pulse" id="go">Ver o meu resultado →</button>'+
+      '<div class="small">Não sabe o valor exato? Coloque um valor aproximado.</div></div>';
+    document.getElementById("go").onclick = function(){
+      var P = num(document.getElementById("fp").value), I = num(document.getElementById("fi").value), U = num(document.getElementById("fu").value);
+      if(!(P>0) || !(I>0) || !(U>0)){ document.getElementById("er").style.display="block"; return; }
+      A.P = P; A.I = I; A.U = U; ask(i+1);
+    };
+  }
+
+  function loading(){
+    progBar.style.width="100%"; stepLabel.textContent="Calculando…";
+    var msgs = ["Somando embalagem, gás e luz…","Colocando o seu trabalho na conta…","Descontando a taxa da maquininha…"];
+    app.innerHTML = '<div class="card loader"><div class="spin"></div><div id="lt" style="color:var(--navy);font-weight:700">'+msgs[0]+'</div></div>';
+    var k=0, it = setInterval(function(){ k++; if(k<msgs.length){ document.getElementById("lt").textContent = msgs[k]; } else { clearInterval(it); result(); } }, 1100);
+  }
+
+  // Suposições padrão da estimativa (mostradas para a pessoa)
+  var EXTRA = 0.25, HORA = 12, TAXA = 0.05;
+
+  function result(){
+    hideProgress(); window.scrollTo({top:0,behavior:"smooth"});
+    var P = A.P, I = A.I, U = A.U;
+    var extra = I*EXTRA, trab = HORA/U, custo = I + extra + trab;
+    var minimo = custo/(1-TAXA), liquido = P*(1-TAXA) - custo, aparente = P - I;
+    var perfil, cls;
+    if(liquido < 0 || A.sobra==="falta"){ perfil="Pagando para Trabalhar"; cls="bad"; }
+    else if(A.tempo!=="sim" || A.custos!=="todos" || A.como!=="calc" || liquido < P*0.15){ perfil="Lucro Invisível"; cls="mid"; }
+    else { perfil="No Caminho Certo"; cls="ok"; }
+    track("QuizComplete", {perfil:perfil});
+
+    var diag = {
+      bad:"Pelas suas respostas e pela conta, há um sinal forte de que o seu preço não cobre tudo o que você gasta para produzir. Você vende, trabalha muito, e o dinheiro some.",
+      mid:"Você pode até ter lucro, mas não sabe direito quanto. Parte dos custos e do seu trabalho fica fora da conta, e o lucro que você enxerga é maior do que o real.",
+      ok:"Você já cuida melhor do preço do que a maioria. Agora vale confirmar com os números exatos, produto por produto, para não deixar dinheiro na mesa."
+    }[cls];
+
+    var alerta;
+    if(liquido < 0){
+      alerta = '<div class="alert bad">Você pode estar <b>perdendo</b><span class="big">'+brl(-liquido)+'</span>em cada unidade que vende.</div>';
+    } else {
+      var pct = Math.round(liquido/P*100);
+      alerta = '<div class="alert '+cls+'">O lucro que parece ser de <b>'+brl(aparente)+'</b> pode ser, na verdade,<span class="big">'+brl(liquido)+'</span>por unidade (cerca de '+pct+'% do preço).</div>';
+    }
+
+    var tempoTxt = {sim:"Você já coloca o seu tempo na conta. Ótimo, esse é o erro mais comum.", nao:"O seu tempo não entra no preço. Na prática, você trabalha de graça.", naosei:"Você não sabe como colocar o seu tempo no preço. É o erro mais comum, e o que mais tira dinheiro."}[A.tempo]||"";
+    var custoTxt = {todos:"Você já inclui os custos extras.", alguns:"Só parte dos custos extras entra na conta. O resto sai do seu bolso em silêncio.", nenhum:"Gás, luz, embalagem e taxas ficam fora do preço. Quem paga é você."}[A.custos]||"";
+
+    app.innerHTML =
+      '<div class="card">'+
+      '<div class="result-tag">Seu resultado:</div>'+
+      '<div class="profile '+cls+'">'+perfil+'</div>'+
+      '<p>'+diag+'</p>'+
+      alerta+
+      '<div class="calc">'+
+        '<div class="row"><span>Ingredientes / materiais</span><b>'+brl(I)+'</b></div>'+
+        '<div class="row"><span>Embalagem, gás e luz (estimativa)</span><b>'+brl(extra)+'</b></div>'+
+        '<div class="row"><span>Seu trabalho (estimativa)</span><b>'+brl(trab)+'</b></div>'+
+        '<div class="row hl"><span>Custo real estimado</span><b>'+brl(custo)+'</b></div>'+
+        '<div class="row hl"><span>Preço mínimo para não perder</span><b>'+brl(minimo)+'</b></div>'+
+        '<div class="row"><span>Seu preço hoje</span><b>'+brl(P)+'</b></div>'+
+      '</div>'+
+      '<div class="note">Estimativa com valores padrão: +25% sobre os ingredientes para embalagem, gás e luz; R$ 12 por hora de trabalho; 5% de taxa da maquininha. Os seus números reais podem ser diferentes, e é aí que entra a planilha.</div>'+
+      '<div class="box"><h3>O que pesou no seu resultado</h3><p>'+tempoTxt+' '+custoTxt+'</p></div>'+
+      '<div class="offer">'+
+        '<h2>Descubra o preço exato de cada produto</h2>'+
+        '<p>A <b>Planilha de Precificação</b> faz essa conta com os seus números reais: cada ingrediente, cada embalagem, as suas contas do mês e o valor da sua hora.</p>'+
+        '<ul class="checks">'+
+          '<li>Custo real de cada produto, por unidade</li>'+
+          '<li>Preço mínimo e preço sugerido com o lucro que você quer</li>'+
+          '<li>Alerta em vermelho quando um produto dá prejuízo</li>'+
+          '<li>Simulador de quanto sobra no fim do mês</li>'+
+          '<li>Funciona no celular (Google Planilhas) e no Excel</li>'+
+        '</ul>'+
+        '<div class="price"><span class="now">R$ 19,90</span><span class="lbl">pagamento único</span></div>'+
+        '<a class="btn buy pulse" id="cta" href="'+CHECKOUT+'" target="_blank" rel="noopener">Quero a minha planilha →</a>'+
+        '<a class="link2" href="'+SALES+'">Ver tudo o que vem na planilha</a>'+
+      '</div>'+
+      '</div>';
+    document.getElementById("cta").onclick = function(){ track("InitiateCheckout", {value:19.90, currency:"BRL", content_name:"Planilha de Precificação"}, true); };
+  }
+
+  ask(0);
+})();
+</script>
+</body>
+</html>
